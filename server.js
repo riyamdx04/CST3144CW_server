@@ -128,5 +128,5 @@ app.use((req, res) => {
 
 //launching the server
 app.listen(PORT, function() {
-    console.log(`listening on: https://cst3144cw-server-m01015301.onrender.com/lessons`);
+    console.log(`listening on: http://localhost:${PORT}/${StudentID}/lessons`);
 });
