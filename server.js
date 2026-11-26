@@ -50,7 +50,7 @@ app.get(`/${StudentID}/lessons`, async function(req,res, next){
     }
 });
 
-//taking the input for searching subject names
+// CHALLENGE 1: taking the input for searching subject names
 app.get(`/${StudentID}/lessons/search`, async (req,res,next) =>{
      try {
     const searchTerm = (req.query.q).toLowerCase().trim();
@@ -83,7 +83,6 @@ app.post(`/${StudentID}/lessons/orders`, async function(req,res){
         const{name,phone,address,title} = req.body;
         let collection = await DbTuition.collection("orders");
         let results = await collection.insertOne(req.body);
-        console.log("the data has been added: ", results);
         res.json(results);
     }
     catch(Err){
@@ -104,11 +103,10 @@ app.put(`/${StudentID}/lessons/:_id`, async (req,res) =>{
     }
 
     result= await collection.updateOne(query, updates)
-    console.log('Update operation result: ', result);
     res.json((result.matchedCount===1) ? {msg:'success'}:{msg:'error'})
 });
 
-//CHALLENGE: Teachers table
+//CHALLENGE 2: Teachers table
 //get method to retrieve all the subjects displayed
 app.get(`/${StudentID}/teachers`, async function(req,res, next){
     try{    
@@ -130,5 +128,5 @@ app.use((req, res) => {
 
 //launching the server
 app.listen(PORT, function() {
-    console.log(`listening on: http://localhost:${PORT}/${StudentID}/lessons`);
+    console.log(`listening on: https://cst3144cw-server-m01015301.onrender.com/lessons`);
 });
