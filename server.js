@@ -4,7 +4,7 @@ const morgan = require('morgan');
 const cors = require("cors");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const StudentID = 'M01015301';
 let DbTuition;
 
@@ -12,8 +12,6 @@ let DbTuition;
 app.use(cors());
 app.use(express.json());
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms'));
-
-//const uri = `mongodb+srv://riyamdx04_db_user:BSC3c55e@cluster0.rhekonx.mongodb.net/`;
 
 //loading the config from .env file to process
 require("dotenv").config({ path: path.resolve(__dirname,'config.env')});
@@ -117,14 +115,13 @@ app.get(`/${StudentID}/teachers`, async function(req,res, next){
         console.log("cannot obtain the teachers collection data from DB: ", error)
     }
 });
-//section to upload image as static files
-// var publicPath = path.resolve(__dirname, StaticFiles);
-// app.use("/folderName", express.static(publicPath));
 
-app.use(express.static(path.join(__dirname,'public')));
-app.use((req, res) => {
-    res.status(404).send("Page not found !")
+//section to upload image as static files
+app.use(`/${StudentID}/images`, express.static(path.join(__dirname,"images")));
+app.use(`/${StudentID}/images`, (req,res)=>{
+    res.status(404).json({error: "Image not found"});
 });
+
 
 //launching the server
 app.listen(PORT, function() {
